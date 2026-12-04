@@ -3,90 +3,95 @@
   padding: 0;
   box-sizing: border-box;
   font-family: Vazir FD, sans-serif;
-  // color: #a9ecff;
 }
+
 body {
-  background-color: #282c34;
-  color: white;
-  margin: 2rem 5rem;
+  min-width: 320px;
+  min-height: 100vh;
+  padding: 32px 16px;
+  color: #776e65;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.9), transparent 58%),
+    linear-gradient(145deg, #faf8ef 0%, #f3eadb 100%);
+}
+
+#root {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .App {
-  width: 30rem;
-  margin: auto;
+  width: min(30rem, 100%);
 }
 
 .color-2 {
-  background-color: #86a5ad !important;
+  background-color: #eee4da !important;
 }
 
 .color-4 {
-  background-color: #4491a8 !important;
+  background-color: #ede0c8 !important;
 }
 
 .color-8 {
-  background-color: #1ba1ca !important;
+  background-color: #f2b179 !important;
 }
 
 .color-16 {
-  background-color: #2764c0 !important;
+  background-color: #f59563 !important;
 }
 
 .color-32 {
-  background-color: #3d2fc2 !important;
+  background-color: #f67c5f !important;
 }
 
 .color-64 {
-  background-color: #752cc9 !important;
+  background-color: #f65e3b !important;
 }
 
 .color-128 {
-  background-color: #a328d3 !important;
+  background-color: #edcf72 !important;
 }
 
 .color-256 {
-  background-color: #c225ad !important;
+  background-color: #edcc61 !important;
 }
 
 .color-512 {
-  background-color: #c22559 !important;
+  background-color: #edc850 !important;
 }
 
 .color-1024 {
-  background-color: #c22525 !important;
+  background-color: #edc53f !important;
 }
 
 .color-2048 {
-  background-color: #851a1a !important;
+  background-color: #edc22e !important;
 }
 
 .color-4096 {
-  background-color: #551010 !important;
+  background-color: #3c3a32 !important;
 }
 
 .color-8192 {
-  background-color: #3b0b0b !important;
+  background-color: #37352e !important;
 }
 
 .color-16384 {
-  background-color: #270707 !important;
-}
-
-.smaller-font {
-  font-size: 0.8rem !important;
+  background-color: #302e28 !important;
 }
 
 @media only screen and (max-width: 600px) {
   body {
-    margin: 0;
+    padding: 20px 12px;
   }
+
   #root {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
+    min-height: calc(100vh - 40px);
   }
+
   .App {
-    transform: scale(0.75);
+    width: min(30rem, 100%);
   }
 }

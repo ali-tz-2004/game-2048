@@ -1,9 +1,7 @@
 export const colors = {
-  primary: "#282c34",
-  primaryLight: "#969696",
-  secondary: "#02607a",
-  secondaryLight: "#7be2ff",
-  // cellColor: "#7be2ff", // cell
-  cellColor: "#a9ecff", // cell
-  white: "#FFFFFF",
+  primary: "#cdc1b4",
+  primaryLight: "#faf8ef",
+  secondary: "#bbada0",
+  secondaryLight: "#8f7a66",
+  white: "#f9f6f2",
 };

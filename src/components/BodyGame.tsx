@@ -1,5 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from "react";
+import { GameBoard } from "./GameBoard";
+import type { MoveDirection } from "./GameBoard";
 import { NewGamePopup, PopupType } from "./NewGamePopup";
 import { StyledBodyGame } from "./StyledComponents";
 import { TitleGame } from "./TitleGame";
@@ -7,6 +9,7 @@ import { TitleGame } from "./TitleGame";
 export const BodyGame = () => {
   const [cells, setCells] = useState<number[]>([]);
   const [popupType, setPopupType] = useState<PopupType>();
+  const [moveDirection, setMoveDirection] = useState<MoveDirection>();
 
   //array comparison
   function isSameArray(
@@ -47,7 +50,7 @@ export const BodyGame = () => {
 
   //set cell
   function handleSetCell(array: number[]) {
-    if (isSameArray(cells, array)) return array;
+    if (isSameArray(cells, array)) return cells;
 
     const temp = [...array];
     const index = initialize(temp);
@@ -224,36 +227,41 @@ export const BodyGame = () => {
   const handleKeyDown = (e: KeyboardEvent): void => {
     const tempCell = [...cells];
     let temp: number[] = [];
+    let direction: MoveDirection | undefined;
 
     if (popupType !== undefined) return;
 
     switch (e.key) {
       case "ArrowLeft":
         e.preventDefault();
+        direction = "left";
         temp = calculatedCellTo_Left(tempCell);
-        const final_temp_left = handleSetCell(temp);
-        setCells(final_temp_left);
         break;
       case "ArrowRight":
         e.preventDefault();
+        direction = "right";
         temp = calculatedCellTo_Right(tempCell);
-        const final_temp_right = handleSetCell(temp);
-        setCells(final_temp_right);
         break;
       case "ArrowUp":
         e.preventDefault();
+        direction = "up";
         temp = calculatedCellTo_Up(tempCell);
-        const final_temp_up = handleSetCell(temp);
-        setCells(final_temp_up);
         break;
       case "ArrowDown":
         e.preventDefault();
+        direction = "down";
         temp = calculatedCellTo_Down(tempCell);
-        const final_temp_down = handleSetCell(temp);
-        setCells(final_temp_down);
         break;
       default:
         break;
+    }
+
+    if (direction) {
+      const nextCells = handleSetCell(temp);
+      if (nextCells !== cells) {
+        setMoveDirection(direction);
+        setCells(nextCells);
+      }
     }
   };
 
@@ -281,12 +289,14 @@ export const BodyGame = () => {
   }
 
   function isGameOver(): void {
+    setMoveDirection(undefined);
     setCells([]);
     setPopupType(undefined);
   }
 
   function handleYes() {
     if (popupType === "IsNewGame") {
+      setMoveDirection(undefined);
       setCells([]);
       localStorage.setItem("IsWinGamePopupShow", "true");
     } else {
@@ -297,6 +307,7 @@ export const BodyGame = () => {
 
   function handleNo() {
     if (popupType === "IsWinGame") {
+      setMoveDirection(undefined);
       setCells([]);
     } else {
       localStorage.removeItem("IsWinGamePopupShow");
@@ -358,16 +369,7 @@ export const BodyGame = () => {
     <>
       <TitleGame score={score} onNewGame={newGame} />
       <StyledBodyGame>
-        {cells.map((x, index) => {
-          const className = `cell-container cell-${
-            x !== 0 ? "full" : "null"
-          } color-${x} ${x > 100000 ? "smaller-font" : ""}`;
-          return (
-            <div key={index.toString()} className={className}>
-              {x !== 0 ? <h1>{x}</h1> : null}
-            </div>
-          );
-        })}
+        <GameBoard cells={cells} direction={moveDirection} />
         <NewGamePopup
           onNo={handleNo}
           onYes={handleYes}
